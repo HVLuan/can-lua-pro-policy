@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách Quyền riêng tư — Cân Lúa Pro</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --primary: #047857;
+      --primary-dark: #065f46;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+    header p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 820px;
+      margin: -18px auto 48px;
+      padding: 0 16px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0 16px 32px;
+    }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chính sách Quyền riêng tư</h1>
+    <p>Ứng dụng <strong>Cân Lúa Pro</strong> (<code>com.canluapro.app</code>)</p>
+    <span class="badge">Cập nhật lần cuối: 28/12/2026</span>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Cam kết cốt lõi</h2>
+      <p>
+        <strong>Cân Lúa Pro</strong> là ứng dụng cân lúa và tính tiền nông sản hoạt động
+        <strong>100% ngoại tuyến (offline)</strong>. Chúng tôi <strong>không thu thập</strong>,
+        <strong>không bán</strong>, <strong>không quảng cáo</strong> và <strong>không gửi</strong>
+        dữ liệu phiếu cân, danh bạ hay thông tin cá nhân của bạn lên máy chủ của nhà phát triển.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Dữ liệu được lưu trữ ở đâu?</h2>
+      <ul>
+        <li>
+          <strong>Cơ sở dữ liệu nội bộ trên thiết bị (IndexedDB):</strong> Mọi phiếu cân, mã cân,
+          giá lúa, tiền cọc, cài đặt giao diện và thông tin ngân hàng VietQR (nếu bạn tự nhập)
+          đều được lưu <strong>duy nhất trên điện thoại của bạn</strong>.
+        </li>
+        <li>
+          <strong>Sao lưu Google Drive (tùy chọn do người dùng tự bật):</strong> Nếu bạn chủ động
+          cấu hình đường dẫn Google Apps Script của riêng mình, dữ liệu sao lưu JSON sẽ được đồng bộ
+          trực tiếp vào tài khoản Google Drive <strong>của chính bạn</strong>, không đi qua máy chủ
+          trung gian nào của chúng tôi.
+        </li>
+        <li>
+          <strong>Mã thiết bị bản quyền:</strong> Khi kiểm tra bản quyền offline, ứng dụng tạo một
+          mã băm một chiều (SHA-256) dạng <code>CLP-XXXX-XXXX</code> ngay trên thiết bị để xác thực
+          mã kích hoạt nội bộ. Mã này không chứa tên, số điện thoại hay vị trí của bạn.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Quyền truy cập ứng dụng yêu cầu</h2>
+      <ul>
+        <li>
+          <strong>Bluetooth (<code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_SCAN</code>):</strong>
+          Chỉ dùng để kết nối đầu cân điện tử và máy in nhiệt cầm tay (SPP). Trên Android 11 trở
+          xuống, hệ điều hành yêu cầu quyền vị trí (<code>ACCESS_FINE_LOCATION</code>) để quét thiết
+          bị Bluetooth — ứng dụng <strong>không theo dõi hay lưu vị trí GPS</strong> của bạn
+          (khai báo <code>neverForLocation</code> trên Android 12+).
+        </li>
+        <li>
+          <strong>Internet &amp; Trạng thái mạng:</strong> Chỉ dùng khi bạn tự bật đồng bộ sao lưu
+          lên Google Drive cá nhân hoặc mở ứng dụng chia sẻ (Zalo, Gmail...).
+        </li>
+        <li>
+          <strong>Rung (<code>VIBRATE</code>):</strong> Chỉ dùng để rung báo khi cân đủ 5 mã/cột.
+        </li>
+        <li>
+          <strong>Camera (<code>CAMERA</code>):</strong> Chỉ dùng khi bạn chủ động mở chức năng
+          quét mã QR nạp phiếu cân offline. Ứng dụng không chụp, không lưu trữ và không tải ảnh/video
+          lên bất kỳ máy chủ nào.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Quyền riêng tư của trẻ em &amp; Chia sẻ bên thứ ba</h2>
+      <p>
+        Ứng dụng phục vụ nhu cầu cân đo nông sản và không nhắm tới trẻ em dưới 13 tuổi. Ứng dụng
+        <strong>không tích hợp SDK quảng cáo</strong> và <strong>không tích hợp công cụ phân tích
+        hành vi (analytics) của bên thứ ba</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Xóa dữ liệu</h2>
+      <p>
+        Bạn có thể xóa từng phiếu cân trực tiếp trong ứng dụng, hoặc xóa toàn bộ dữ liệu bất kỳ lúc
+        nào bằng cách vào <strong>Cài đặt điện thoại → Ứng dụng → Cân Lúa Pro → Xóa dữ liệu</strong>
+        hoặc gỡ cài đặt ứng dụng. Với các bản sao lưu trên Google Drive cá nhân (nếu bạn có bật),
+        bạn có thể xóa trực tiếp trong thư mục <code>CanLuaPro_Backups</code> trên Google Drive của mình.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. English Summary</h2>
+      <p class="meta">
+        <strong>Cân Lúa Pro</strong> (<code>com.canluapro.app</code>) is an offline-first agricultural
+        weighing and calculation app. All weighing sessions and settings are stored locally on your
+        device. Optional Google Drive backup writes directly to the user's own Drive via their own
+        Apps Script Web App URL. Bluetooth permissions are used strictly to connect electronic scales
+        and thermal printers—location data is never collected, stored, or transmitted. There are no ads,
+        no trackers, and no developer-owned backend servers.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Thông tin liên hệ nhà phát triển</h2>
+      <ul>
+        <li><strong>Nhà phát triển:</strong> Huỳnh Vũ Luân</li>
+        <li><strong>Địa chỉ:</strong> 778/8A Tây Khánh 5, Phường Long Xuyên, Tỉnh An Giang, Việt Nam</li>
+        <li><strong>Điện thoại / Zalo:</strong> 0374.799.994</li>
+        <li><strong>Email:</strong> <a href="mailto:techstudio.ag@gmail.com">techstudio.ag@gmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Cân Lúa Pro — Phát triển bởi Huỳnh Vũ Luân.
+  </footer>
+</body>
+</html>
